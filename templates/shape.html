@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>🧩 Shape & Region Detection</h1>
+  <p>Analyze geometric structures and identify shapes using contours and region labeling.</p>
+
+  <form method="POST" action="/shape-detect" enctype="multipart/form-data">
+    <input type="file" name="file" accept="image/*" required>
+    <button type="submit">Detect Shapes</button>
+  </form>
+
+  {% if filename %}
+    <h2>Original Image</h2>
+    <img src="{{ url_for('display_image', filename='uploads/' + filename) }}">
+  {% endif %}
+
+  {% if processed_shape_file %}
+    <h2>Detected Shapes</h2>
+    <img src="{{ url_for('display_image', filename='outputs/' + 'shapes_' + filename) }}">
+  {% endif %}
+{% endblock %}

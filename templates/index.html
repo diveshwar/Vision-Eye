@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>🎨 Image Processing</h1>
+  <p>Perform classical image enhancement and filtering operations using OpenCV.</p>
+
+  <form id="uploadForm" method="POST" action="/upload" enctype="multipart/form-data">
+    <input type="file" name="file" accept="image/*" required>
+    <button type="submit">Upload & Process</button>
+  </form>
+
+  <div class="loader" id="loader"></div>
+  <div class="loading-text" id="loadingText">Processing your image...</div>
+
+  {% if filename %}
+    <h2>Uploaded Image</h2>
+    <img src="{{ url_for('display_image', filename='uploads/' + filename) }}" alt="Uploaded Image">
+  {% endif %}
+
+  {% if processed_files %}
+    <h2>Processed Results</h2>
+    <div class="results">
+      <div class="card">
+        <h3>Blurred Image</h3>
+        <img src="{{ url_for('display_image', filename='outputs/' + 'blurred_' + filename) }}">
+      </div>
+      <div class="card">
+        <h3>Thresholded Image</h3>
+        <img src="{{ url_for('display_image', filename='outputs/' + 'thresholded_' + filename) }}">
+      </div>
+      <div class="card">
+        <h3>Edge Detection</h3>
+        <img src="{{ url_for('display_image', filename='outputs/' + 'edges_' + filename) }}">
+      </div>
+    </div>
+  {% endif %}
+
+  <script>
+    const form = document.getElementById('uploadForm');
+    const loader = document.getElementById('loader');
+    const loadingText = document.getElementById('loadingText');
+
+    form.addEventListener('submit', function() {
+      loader.style.display = 'block';
+      loadingText.style.display = 'block';
+    });
+  </script>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>😊 Face Detection</h1>
+  <p>Upload an image to automatically detect and highlight human faces.</p>
+
+  <form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" accept="image/*" required>
+    <button type="submit">Detect Faces</button>
+  </form>
+
+  {% if image_file %}
+    <h2>Detected Faces: {{ face_count }}</h2>
+    <img src="{{ url_for('display_image', filename=image_file) }}" width="80%" 
+         style="margin-top:20px; border-radius: 12px; border: 2px solid #334155;">
+  {% endif %}
+{% endblock %}

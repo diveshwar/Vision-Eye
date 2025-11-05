@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>🚗 Vision & Motion Detection</h1>
+  <p>Detect and track moving objects using frame differencing and contour tracking.</p>
+
+  <form id="motionForm" method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" accept="video/*" required>
+    <button type="submit">Analyze Motion</button>
+  </form>
+
+  <div class="loader" id="loader"></div>
+  <div class="loading-text" id="loadingText">Analyzing video for motion...</div>
+
+  {% if video_file %}
+    <h2>Detected Motion Output</h2>
+
+    <p style="color:#9ca3af;">(Browser may not support .avi playback directly)</p>
+    <p><b>➡ Click below to download and play it locally:</b></p>
+    <a href="{{ url_for('display_image', filename='outputs/' + video_file) }}" 
+       download class="download-btn">⬇ Download Processed Video</a>
+
+    <video controls autoplay loop width="80%">
+      <source src="{{ url_for('display_image', filename='outputs/' + video_file) }}" type="video/avi">
+      Your browser does not support AVI format. Please use the download link above.
+    </video>
+  {% endif %}
+
+  <style>
+    form { margin-top: 20px; text-align: center; }
+
+    input[type="file"] {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    button {
+      background-color: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      margin-left: 10px;
+      transition: 0.3s;
+    }
+
+    button:hover { background-color: #2563eb; }
+
+    video {
+      display: block;
+      margin: 20px auto;
+      border-radius: 12px;
+      border: 2px solid #334155;
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+    }
+
+    .download-btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: #10b981;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .download-btn:hover { background: #059669; }
+
+    .loader {
+      display: none;
+      margin: 30px auto;
+      border: 6px solid rgba(255, 255, 255, 0.1);
+      border-top: 6px solid #38bdf8;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+    }
+
+    .loading-text {
+      display: none;
+      color: #a5b4fc;
+      font-size: 1em;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+
+  <script>
+    const form = document.getElementById('motionForm');
+    const loader = document.getElementById('loader');
+    const loadingText = document.getElementById('loadingText');
+
+    form.addEventListener('submit', function() {
+      loader.style.display = 'block';
+      loadingText.style.display = 'block';
+    });
+  </script>
+{% endblock %}

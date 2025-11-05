@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VisionEye Dashboard</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      height: 100vh;
+      background: radial-gradient(circle at top left, #0f172a, #1e293b);
+      color: #e2e8f0;
+    }
+
+    /* Sidebar Styling */
+    .sidebar {
+      width: 240px;
+      background: rgba(17, 25, 40, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 2px 0 10px rgba(56, 189, 248, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 25px 0;
+      border-right: 1px solid rgba(56, 189, 248, 0.15);
+    }
+
+    .logo {
+      font-size: 1.8em;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 30px;
+    }
+
+    .nav-btn {
+      width: 80%;
+      background: transparent;
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin: 8px 0;
+      text-align: left;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+      background: linear-gradient(90deg, #38bdf8, #6366f1);
+      color: white;
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.5);
+    }
+
+    /* Main Content Area */
+    .content {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+      text-align: center;
+    }
+
+    .content h1 {
+      background: linear-gradient(90deg, #38bdf8, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 2em;
+    }
+
+    img {
+      border-radius: 12px;
+      border: 2px solid #334155;
+      margin: 10px;
+      width: 250px;
+    }
+
+    button, input[type=file] {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      margin: 8px;
+      cursor: pointer;
+    }
+
+    button {
+      background: linear-gradient(90deg, #06b6d4, #6366f1);
+      color: white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo">🧠 VisionEye</div>
+    <a href="/" style="text-decoration:none;"><button class="nav-btn">🎨 Image Processing</button></a>
+    <a href="/shape-detect" style="text-decoration:none;"><button class="nav-btn">🧩 Shape Detection</button></a>
+    <a href="/hough" style="text-decoration:none;"><button class="nav-btn">📏 Hough Transform</button></a>
+    <a href="/motion" style="text-decoration:none;"><button class="nav-btn">🚗 Vision & Motion</button></a>
+    <a href="{{ url_for('face_detect') }}" style="text-decoration:none;"><button class="nav-btn">🧬 Face Recognition</button></a>
+  </div>
+
+  <div class="content">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
