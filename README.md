@@ -58,3 +58,25 @@ VisionEye/
 git clone https://github.com/your-username/VisionEye.git
 cd VisionEye
 
+2️⃣ Create a virtual environment
+python -m venv venv
+
+3️⃣ Activate the virtual environment
+
+On Windows:
+
+venv\Scripts\activate
+
+
+On Mac/Linux:
+
+source venv/bin/activate
+
+4️⃣ Install dependencies
+pip install flask opencv-python numpy tensorflow matplotlib
+
+5️⃣ Run the Flask app
+python app.py
+
+
+Then open your browser and visit 👉 http://127.0.0.1:5000
